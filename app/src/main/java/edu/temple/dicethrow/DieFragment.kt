@@ -11,10 +11,13 @@ import kotlin.random.Random
 class DieFragment : Fragment() {
 
     val DIESIDE = "sidenumber"
+    val ROLLEDNUMBERKEY = "dungeon"
 
     lateinit var dieTextView: TextView
 
     var dieSides: Int = 6
+
+    var rolledNumber = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,14 +40,17 @@ class DieFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        throwDie()
-        view.setOnClickListener{
-            throwDie()
-        }
+        rollDie()
     }
 
-    fun throwDie() {
-        dieTextView.text = (Random.nextInt(dieSides) + 1).toString()
+    fun rollDie() {
+        rolledNumber = (Random.nextInt(dieSides) + 1)
+        dieTextView.text = rolledNumber.toString()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt(ROLLEDNUMBERKEY, rolledNumber)
     }
 
     companion object {
